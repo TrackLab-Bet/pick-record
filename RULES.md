@@ -1,9 +1,8 @@
 # Rules of the TrackLab pick record
 
-DRAFT for team#530/#532. Rules 1 to 10 were approved by Ed on 7 Dec 2026. Key rules K1 and K2 follow his decision
-of the same day; K3 to K5 are proposals that Ed decides at the key ceremony. This file is lodged before the first
-pick: file seq 2 is a `rules` file holding the SHA-256 of this file's exact bytes, signed with the declared key. It
-is not changed afterwards without a new lodged version.
+These rules were set by TrackLab in December 2026, before the first pick was logged. This file is lodged before the
+first pick: file seq 2 is a `rules` file holding the SHA-256 of this file's exact bytes, signed with the declared
+key. It is not changed afterwards without a new lodged version.
 
 ## What is recorded
 Each race's whole card (our pick and every runner's score) is frozen 2 hours before the scheduled off and written as
@@ -50,15 +49,16 @@ or rewritten file is visible through the sequence numbers, the hash chain, the s
   lock time we show is our job's `frozen_at`, and the proof is shown as "anchored in Bitcoin block N".
 
 ## Keys
-- **K1. Ceremony.** Ed generates the Ed25519 signing key himself. Nobody else generates or holds it. It is stored
-  only as a secret mounted by the freeze job, and never appears in chat, an issue or a log.
+- **K1. Ceremony.** TrackLab's owner generates the Ed25519 signing key personally. Nobody else generates it or
+  handles the private key. It is kept only in encrypted form, readable by the jobs that sign the record, and never
+  appears in chat, an issue or a log.
 - **K2. Declaration.** File seq 1 is a `key` file with the algorithm, public key, fingerprint and start time. The
-  same fingerprint is in the README, on tracklab.bet/verify/ and in the pinned Bluesky post.
+  same fingerprint is in the README, on tracklab.bet/verify/ and on TrackLab's social profiles.
 - **K2b. Rules file.** File seq 2 is a `rules` file whose `rules_sha256` is the SHA-256 of this `RULES.md`.
-- **K3. Rotation (proposal).** At least every 12 months. A `key` file names the new key and the key it replaces,
+- **K3. Rotation.** At least every 12 months. A `key` file names the new key and the key it replaces,
   and is signed by both (`.sig` by the old key, `.new.sig` by the new one). Files before it stay under the old key.
-- **K4. Revocation (proposal).** After a leak or a suspected leak, the key is first rotated, then a `revoke` file
+- **K4. Revocation.** After a leak or a suspected leak, the key is first rotated, then a `revoke` file
   gives the time from which the old key no longer counts. A card under that key frozen at or after that time is not
   the record, and the gap is shown publicly.
-- **K5. Second key (proposal).** Only the key declared in the chain at that point counts. A file signed by any other
+- **K5. Second key.** Only the key declared in the chain at that point counts. A file signed by any other
   key is not the record; if one is found it is listed publicly as foreign.

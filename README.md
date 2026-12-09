@@ -34,8 +34,8 @@ detect that the newest files were cut if the whole history was rewritten. Catchi
 `.ots` proof saved earlier, to compare against. An offline `verify.py` run must use `--recorded-explorers` (or
 `--live`) for the Bitcoin anchor check. With `--no-ots`, a copy whose anchor came late still passes.
 
-**Signing key fingerprint:** `<set at the key ceremony>`. The same fingerprint is on tracklab.bet/verify/ and in
-the pinned Bluesky post.
+**Signing key fingerprint:** `SHA256:iqFv7X3BuFzxM7X0I7plAIryuvvSH6P/ia3Y4wvzarM`. The same fingerprint is on tracklab.bet/verify/ and on
+TrackLab's social profiles.
 
 This repo holds only: date, course, off time, horse names, our scores and our pick, our own race and runner ids, and
 the chain, signature, timestamp and outcome fields. No odds, jockeys, trainers, form, race names or finishing

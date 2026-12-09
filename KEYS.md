@@ -4,7 +4,7 @@ Only the key declared in the chain at the time counts. File seq 1 is the declara
 
 | From seq | Fingerprint | Algorithm | Valid from (UTC) | Replaces |
 |---|---|---|---|---|
-| 1 | `<set at the key ceremony>` | ssh-ed25519 | `<set at the key ceremony>` | none |
+| 1 | `SHA256:iqFv7X3BuFzxM7X0I7plAIryuvvSH6P/ia3Y4wvzarM` | ssh-ed25519 | `2026-12-08T23:46:16Z` | none |
 
 To check a file by hand:
 
