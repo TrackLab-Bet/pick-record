@@ -5,13 +5,13 @@ first pick: file seq 2 is a `rules` file holding the SHA-256 of this file's exac
 key. It is not changed afterwards without a new lodged version.
 
 ## What is recorded
-Each race's whole card (our pick and every runner's score) is frozen 2 hours before the scheduled off and written as
+Each race's whole card (our pick and every runner's score) is frozen 140 minutes before the scheduled off and written as
 one file. After the freeze, the pick and the scores never change. The record is tamper-evident: a missing, inserted
 or rewritten file is visible through the sequence numbers, the hash chain, the signatures and the timestamps.
 
 ## How picks are counted
 1. **Off time.** The source is the scheduled off time from our race data. The freeze is that time as read at the
-   freeze, minus 2 hours. It is stored as `frozen_at` and never moves. The 2-hour freeze is how we operate; what the
+   freeze, minus 140 minutes. It is stored as `frozen_at` and never moves. The 140-minute freeze is how we operate; what the
    timestamp shows publicly is that the pick was logged **before the off**.
 2. **Delayed off.** The original freeze and the frozen card stand. A later off changes nothing. If a race is brought
    forward, the before-the-off check uses the earlier off.
@@ -42,10 +42,10 @@ or rewritten file is visible through the sequence numbers, the hash chain, the s
   be read, the proof doesn't count yet.
 - `manifest.csv` gives each file's status: `pending` (not yet in a block), `anchored` (block time before the off),
   `late` (block time at or after the off) or `failed` (not completed 48 hours after lodging). For this check the off
-  is the earlier of `frozen_at` + 2 hours and the final scheduled off. Pending, late and failed cards are not lodged
+  is the earlier of `frozen_at` + 140 minutes and the final scheduled off. Pending, late and failed cards are not lodged
   (rule 8).
 - A Bitcoin block's time is only accurate to a few hours. The proof shows that a card existed before that block, so
-  the public claim is "before the off". The 2-hour freeze is how we operate; the timestamp does not prove it. The
+  the public claim is "before the off". The 140-minute freeze is how we operate; the timestamp does not prove it. The
   lock time we show is our job's `frozen_at`, and the proof is shown as "anchored in Bitcoin block N".
 
 ## Keys
@@ -62,3 +62,13 @@ or rewritten file is visible through the sequence numbers, the hash chain, the s
   the record, and the gap is shown publicly.
 - **K5. Second key.** Only the key declared in the chain at that point counts. A file signed by any other
   key is not the record; if one is found it is listed publicly as foreign.
+
+## Changes before the first card
+On 11 December 2026, before any card was lodged, the freeze moved from 2 hours to 140 minutes before the scheduled
+off. A Bitcoin timestamp through the OpenTimestamps calendars usually completes within 2 hours but can take a little
+longer, so with a 2-hour freeze a correct card could be marked late. At 140 minutes the timestamp reliably completes
+before the race. This is an OpenTimestamps timing edge case and a reliability fix.
+
+The rules entry (seq 2) signed earlier held the SHA-256 of the earlier `RULES.md`. It was replaced with an entry for
+this file. No card existed when it was replaced. The SHA-256 of the earlier `RULES.md` was
+`96d2ebbeee2cce9d0fdcd6806281df5bda75e7a97c5d02f7506c22aa7afab6ff`. Compare it with this repo's git history.

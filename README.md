@@ -1,6 +1,6 @@
 # TrackLab pick record
 
-Every TrackLab pick, frozen 2 hours before the off, signed and logged here before the race. The record is
+Every TrackLab pick, frozen just over 2 hours before the off, signed and logged here before the race. The record is
 **tamper-evident**: each file carries a sequence number and the hash of the file before it, is signed with TrackLab's
 one declared key, and is timestamped into Bitcoin with OpenTimestamps. Check it yourself.
 
@@ -8,6 +8,7 @@ one declared key, and is timestamped into Bitcoin with OpenTimestamps. Check it 
 - `manifest.csv`: one row per file: seq, path, sha256, prev, kind, race and frozen_at
 - `KEYS.md` and `allowed_signers`: the declared key(s)
 - `RULES.md`: how picks are counted, and the key rules
+- Changes before the first card: on 11 Dec 2026 the freeze moved from 2 hours to 140 minutes and the signed rules entry was replaced. See "Changes before the first card" in `RULES.md`, which gives the SHA-256 of the old `RULES.md`.
 - `tools/verify.py`: rebuilds every hash and checks the chain, the signatures and the timestamps
 
 ## Checking the record

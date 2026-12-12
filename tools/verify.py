@@ -20,7 +20,7 @@ What it checks, from the working tree of a clone:
   * timestamps: each .ots is parsed, must be for that file's SHA-256 and must be completed in a Bitcoin block; the
     block's merkle root must match the one the proof commits to. The block comes from --recorded-explorers (offline)
     or, with --live, from blockstream.info and mempool.space, which must agree. A card whose block time is at or
-    after its off (the earlier of frozen_at + 2h and off_time) is late;
+    after its off (the earlier of frozen_at + 140 minutes and off_time) is late;
   * race list: every race on the public race list must have a card (or a lodged race_void result). By default the
     list is read from the site's /results/<date>/ page for each logged day (the race cards' data-course, data-venue
     and data-time); --race-list FILE (JSON rows of date, course, off_time) and --recorded-results DIR (saved pages)
@@ -83,7 +83,7 @@ SITE_BASE = "https://tracklab.bet"
 OUTCOMES = ("won", "placed", "missed", "nr_void", "race_void", "moved")
 FILE_RE = re.compile(r"^log/\d{4}-\d{2}-\d{2}/(\d{6})-([a-z]+)\.json$")
 EXPLORERS = ("https://blockstream.info/api", "https://mempool.space/api")
-FREEZE_LEAD = timedelta(hours=2)
+FREEZE_LEAD = timedelta(minutes=140)  # standalone on purpose; a test keeps it equal to the site's lead
 COUNTS_VERSION = 1
 
 
