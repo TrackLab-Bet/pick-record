@@ -1,3 +1,4 @@
 seq,path,sha256,prev,kind,race,race_date,course,off_time,frozen_at,key_fingerprint,ots_status,ots_block,ots_block_time
 1,log/2026-12-08/000001-key.json,36c3d9bb3d7384fd8f10225e08a0e73d06cf07fb2b711119c0729ce32f293546,0000000000000000000000000000000000000000000000000000000000000000,key,,,,,,SHA256:iqFv7X3BuFzxM7X0I7plAIryuvvSH6P/ia3Y4wvzarM,pending,,
 2,log/2026-12-15/000002-rules.json,0c816a99695a8ab55f2c09885573b13543bfaa521f8f256987a944623d228d73,36c3d9bb3d7384fd8f10225e08a0e73d06cf07fb2b711119c0729ce32f293546,rules,,,,,,SHA256:iqFv7X3BuFzxM7X0I7plAIryuvvSH6P/ia3Y4wvzarM,pending,,
+3,log/2026-12-15/000003-day.json,49a38fd5a67c18ef91c79ecfb9f199c8f55f88bc6d10a4abd94c817ad126855b,0c816a99695a8ab55f2c09885573b13543bfaa521f8f256987a944623d228d73,day,,2026-12-15,,,,SHA256:iqFv7X3BuFzxM7X0I7plAIryuvvSH6P/ia3Y4wvzarM,pending,,
